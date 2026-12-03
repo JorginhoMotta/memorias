@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#075e54">
+<title>Memórias</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#efeae2;color:#111;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.tela{display:none;min-height:100vh}.tela.on{display:block}
+.esc{display:none!important}
+/* trava */
+#trava{background:#075e54;color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+#trava.on{display:flex}
+#trava h1{font-weight:500;font-size:30px;margin:0 0 6px}#trava p{opacity:.9;margin:0 0 22px;line-height:1.4}
+#trava form{width:100%;max-width:340px}
+#trava input[type=password],#trava input[type=text]{width:100%;font-size:20px;padding:14px 16px;border-radius:12px;border:0;outline:0;text-align:center}
+#trava .ent{width:100%;margin-top:14px;background:#25d366;color:#053;font-weight:600;font-size:19px;padding:14px;border-radius:12px}
+#trava label{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:16px;font-size:15px;opacity:.95}
+#trava .erro{color:#ffd2d2;min-height:22px;margin-top:12px;font-size:15px}
+#trava .icone{font-size:54px;margin-bottom:8px}
+/* lista */
+.topo{position:sticky;top:0;z-index:10;background:#075e54;color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 14px 12px;display:flex;align-items:center;gap:12px}
+.topo h2{margin:0;font-size:21px;font-weight:600}
+#lista{background:#fff}
+.item{display:flex;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid #eee;width:100%;text-align:left}
+.item:active{background:#f0f2f5}
+.item img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#ccc;flex:none}
+.item .tx{flex:1;min-width:0}.item .l1{display:flex;justify-content:space-between;gap:8px}
+.item b{font-size:18px;font-weight:600}.item .dt{font-size:13px;color:#667}
+.item .l2{color:#667;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.rodape{text-align:center;padding:26px 16px;color:#889;font-size:13px}.rodape button{color:#075e54;text-decoration:underline;font-size:13px}
+/* chat */
+#chat .topo{padding-top:calc(env(safe-area-inset-top) + 8px);padding-bottom:8px;gap:8px}
+#chat .topo .volta{font-size:26px;padding:0 6px 0 0;line-height:1}
+#chat .topo img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#ccc}
+#chat .topo .nm{flex:1;min-width:0}#chat .topo .nm b{display:block;font-size:18px;font-weight:600}
+#chat .topo .nm span{font-size:12px;opacity:.85}
+#chat .topo .ic{font-size:21px;padding:6px}
+.ferr{position:sticky;z-index:9;background:#f0f2f5;border-bottom:1px solid #ddd}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;background:#fff;border:1px solid #d0d7db;border-radius:16px;padding:6px 12px;font-size:14px;color:#334}
+.chips button.on{background:#075e54;color:#fff;border-color:#075e54}
+.busca{display:flex;gap:8px;padding:0 10px 8px}.busca input,.busca select{flex:1;font-size:16px;padding:9px 12px;border-radius:18px;border:1px solid #ccd;background:#fff;min-width:0}
+main{padding:8px 8px 40px;max-width:820px;margin:0 auto}
+section.d{content-visibility:auto;contain-intrinsic-size:auto 600px}
+.dia{text-align:center;margin:12px 0 6px}.dia span{background:#e1f2fb;border-radius:8px;padding:5px 11px;font-size:13px;color:#445;display:inline-block}
+.sis{text-align:center;margin:6px 16px}.sis span{background:#fff6c5;border-radius:8px;padding:5px 10px;font-size:13px;color:#554;display:inline-block}
+.m{display:flex;margin:2px 0;align-items:flex-start}.m.eu{justify-content:flex-end}
+.av{width:30px;height:30px;border-radius:50%;flex:none;margin:2px 6px 0 0;background:#ccc var(--av) center/cover}
+.av.cont{visibility:hidden}body.filtrando .av.cont{visibility:visible}
+.b{max-width:82%;background:#fff;border-radius:10px;padding:6px 9px 4px;box-shadow:0 1px .5px rgba(0,0,0,.13);overflow-wrap:anywhere;line-height:1.35}
+.eu .b{background:#d9fdd3}
+.quem{font-size:13px;font-weight:600;color:#b35b1e;margin-bottom:2px}.eu .quem{color:#1d7a50}
+.h{font-size:11px;color:#667;text-align:right;margin-top:2px}
+.ph{position:relative;background:#dde3e6;border-radius:8px;overflow:hidden;width:260px;max-width:100%;margin-bottom:3px}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.fig{width:130px;height:130px;object-fit:contain;display:block}
+.vid .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.vid .tempo,.aud .tempo{font-size:12px;color:#556}
+.vid .tempo{position:absolute;left:8px;bottom:6px;color:#fff;text-shadow:0 1px 3px #000}
+.vid video{display:block;width:100%;max-height:70vh;background:#000}
+.aud{display:flex;align-items:center;gap:10px;min-width:220px;padding:4px 2px}
+.aud .pl{width:42px;height:42px;border-radius:50%;background:#075e54;color:#fff;font-size:18px;flex:none;display:flex;align-items:center;justify-content:center}
+.aud .onda{flex:1;height:4px;background:#b9c7c2;border-radius:2px}
+.aud audio{width:250px;max-width:100%;height:42px}
+.doc{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.05);border-radius:8px;padding:10px;width:100%;text-align:left;font-size:15px;margin-bottom:3px}
+.falta{color:#889;font-style:italic;font-size:14px;padding:2px 0}
+.lig{font-size:15px;color:#335;padding:2px 0}
+.carreg{opacity:.6}
+a{color:#027eb5}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:50;display:none;align-items:center;justify-content:center}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:100%;object-fit:contain}
+#lb .x{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:14px;color:#fff;font-size:30px}
+#vazio{text-align:center;color:#778;padding:40px 10px}
+.aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#333;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:60;display:none}
+</style>
+</head>
+<body>
+
+<div id="trava" class="tela">
+  <div class="icone">🌻</div>
+  <h1>Memórias</h1>
+  <p id="travaMsg">Digite a senha da família para abrir.</p>
+  <form id="fSenha" autocomplete="off">
+    <input id="senha" type="password" placeholder="Senha" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
+    <label><input type="checkbox" id="mostrar"> Mostrar senha</label>
+    <button class="ent" type="submit" id="bEntrar">Entrar</button>
+    <label><input type="checkbox" id="lembrar" checked> Lembrar neste celular</label>
+    <div class="erro" id="erro"></div>
+  </form>
+</div>
+
+<div id="lista" class="tela">
+  <div class="topo"><h2>Memórias</h2></div>
+  <div id="itens"></div>
+  <div class="rodape">Toque em uma conversa para abrir.<br><br><button id="sair">Esquecer a senha neste celular</button></div>
+</div>
+
+<div id="chat" class="tela">
+  <div class="topo" id="cTopo">
+    <button class="volta" id="volta" aria-label="Voltar">←</button>
+    <button id="cFoto"><img id="cAv" alt=""></button>
+    <div class="nm"><b id="cNome"></b><span id="cInfo"></span></div>
+    <button class="ic" id="bBusca" aria-label="Buscar">🔍</button>
+  </div>
+  <div class="ferr" id="ferr">
+    <div class="chips" id="chips"></div>
+    <div class="busca esc" id="buscaBox">
+      <input id="q" type="search" placeholder="Buscar palavra…">
+      <select id="mes"></select>
+    </div>
+  </div>
+  <main id="msgs"></main>
+  <div id="vazio" class="esc">Nada encontrado.</div>
+</div>
+
+<div id="lb"><button class="x" aria-label="Fechar">✕</button><img alt=""></div>
+<div class="aviso" id="aviso"></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const te = new TextEncoder();
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const b64url = s => b64(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4));
+const toB64 = u => btoa(String.fromCharCode(...new Uint8Array(u)));
+const esc = s => s.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+let LS = "memorias_";
+let GK = null, CK = null, KJ = null, LISTA = [], CHAT = null;
+
+function mostrar(id) {
+  document.querySelectorAll(".tela").forEach(t => t.classList.toggle("on", t.id === id));
+}
+function aviso(t) { const a = $("#aviso"); a.textContent = t; a.style.display = "block"; clearTimeout(aviso.t); aviso.t = setTimeout(() => a.style.display = "none", 3500); }
+
+// ---------- cripto ----------
+async function decifra(buf, key) {
+  const u = new Uint8Array(buf);
+  return crypto.subtle.decrypt({name: "AES-GCM", iv: u.slice(0, 12)}, key, u.slice(12));
+}
+const cacheUrl = new Map();
+async function blobBytes(id, key) {
+  const r = await fetch("m/" + id);
+  if (!r.ok) throw new Error("http " + r.status);
+  return decifra(await r.arrayBuffer(), key);
+}
+async function blobUrl(id, tipo, key = CK) {
+  if (cacheUrl.has(id)) return cacheUrl.get(id);
+  const p = blobBytes(id, key).then(b => URL.createObjectURL(new Blob([b], {type: tipo || ""})));
+  cacheUrl.set(id, p);
+  p.catch(() => cacheUrl.delete(id));
+  return p;
+}
+const aesKey = raw => crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+async function json(id, key) {
+  const b = await blobBytes(id, key);
+  const s = new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return new Response(s).json();
+}
+function normaliza(s) { return s.trim().toLowerCase().normalize("NFD").replace(/\p{Mn}/gu, ""); }
+
+async function chaveDaSenha(senha) {
+  const frag = b64url(location.hash.slice(1));
+  const salt = new Uint8Array([...frag, ...b64(KJ.salt)]);
+  const base = await crypto.subtle.importKey("raw", te.encode(normaliza(senha)), "PBKDF2", false, ["deriveKey"]);
+  const kek = await crypto.subtle.deriveKey({name: "PBKDF2", hash: "SHA-256", salt, iterations: KJ.iter}, base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+  return decifra(b64(KJ.w), kek);
+}
+async function usarChave(raw) {
+  GK = await aesKey(raw);
+  LISTA = await json(KJ.index, GK);
+  LISTA.forEach(c => c.k = aesKey(b64(c.chave)));
+}
+async function hashFrag() {
+  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", b64url(location.hash.slice(1))));
+  return [...h].map(x => x.toString(16).padStart(2, "0")).join("").slice(0, 20);
+}
+
+// ---------- inicio ----------
+async function inicio() {
+  if (!crypto.subtle || !window.DecompressionStream) {
+    mostrar("trava"); $("#fSenha").style.display = "none";
+    $("#travaMsg").textContent = "Este navegador é muito antigo. Abra o link no Chrome ou no Safari atualizado.";
+    return;
+  }
+  if (location.hash.length < 10) {
+    mostrar("trava"); $("#fSenha").style.display = "none";
+    $("#travaMsg").textContent = "Este link está incompleto. Abra pelo link completo que você recebeu.";
+    return;
+  }
+  let h;
+  try {
+    h = await hashFrag(); LS = "memorias_" + h;
+    const r = await fetch("k/" + h + ".json", {cache: "no-cache"});
+    if (r.status === 404) {
+      mostrar("trava"); $("#fSenha").style.display = "none";
+      $("#travaMsg").textContent = "Este link não é válido. Confira se copiou o link completo que você recebeu.";
+      return;
+    }
+    KJ = await r.json();
+  }
+  catch (e) { mostrar("trava"); $("#travaMsg").textContent = "Sem conexão. Verifique a internet e tente de novo."; $("#fSenha").style.display = "none"; return; }
+  const salva = localStorage.getItem(LS);
+  if (salva) {
+    try { await usarChave(b64(salva)); return abrirLista(); }
+    catch (e) { localStorage.removeItem(LS); }
+  }
+  mostrar("trava");
+}
+
+$("#mostrar").onchange = e => $("#senha").type = e.target.checked ? "text" : "password";
+$("#fSenha").onsubmit = async e => {
+  e.preventDefault();
+  const senha = $("#senha").value;
+  if (!senha.trim()) return;
+  $("#erro").textContent = ""; $("#bEntrar").textContent = "Abrindo…"; $("#bEntrar").disabled = true;
+  try {
+    const raw = await chaveDaSenha(senha);
+    await usarChave(raw);
+    if ($("#lembrar").checked) localStorage.setItem(LS, toB64(raw));
+    abrirLista();
+  } catch (err) {
+    $("#erro").textContent = "Senha incorreta. Tente de novo.";
+  } finally { $("#bEntrar").textContent = "Entrar"; $("#bEntrar").disabled = false; }
+};
+$("#sair").onclick = () => { localStorage.removeItem(LS); location.reload(); };
+
+// ---------- lista ----------
+function dataCurta(s) { const [d] = s.split(" "); const [y, m, dd] = d.split("-"); return `${dd}/${m}/${y}`; }
+function abrirLista() {
+  const box = $("#itens"); box.innerHTML = "";
+  LISTA.forEach((c, i) => {
+    const b = document.createElement("button"); b.className = "item";
+    b.innerHTML = `<img alt=""><div class="tx"><div class="l1"><b>${esc(c.nome)}</b><span class="dt">${dataCurta(c.data)}</span></div>
+      <div class="l2">${c.de_mim ? "Você: " : ""}${esc(c.ultima)}</div></div>`;
+    c.k.then(k => blobUrl(c.mini, "image/jpeg", k)).then(u => b.querySelector("img").src = u).catch(() => {});
+    b.onclick = () => { history.pushState({c: i}, ""); abrirChat(i); };
+    box.appendChild(b);
+  });
+  mostrar("lista"); window.scrollTo(0, 0);
+}
+window.addEventListener("popstate", e => {
+  if ($("#lb").classList.contains("on")) { $("#lb").classList.remove("on"); return; }
+  if (e.state && e.state.c !== undefined) abrirChat(e.state.c); else if (GK) { pararMidias(); mostrar("lista"); window.scrollTo(0, 0); }
+});
+$("#volta").onclick = () => history.back();
+
+// ---------- chat ----------
+const TIPOS = [["tudo", "Tudo"], ["img", "Fotos"], ["aud", "Áudios"], ["vid", "Vídeos"], ["doc", "Documentos"], ["fig", "Figurinhas"], ["lig", "Ligações"], ["falta", "Mídias perdidas"]];
+let filtro = "tudo", io = null;
+function fmtDur(d) { if (!d) return ""; d = Math.round(d); return Math.floor(d / 60) + ":" + String(d % 60).padStart(2, "0"); }
+function fmtTexto(t) {
+  return esc(t).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>')
+    .replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s).,!?]|$)/g, "$1<b>$2</b>").replace(/\n/g, "<br>");
+}
+function htmlMidia(md, pos) {
+  const k = md.k;
+  if (k === "img") return `<div class="ph img" data-lazy="${md.id}" data-t="image/jpeg" style="aspect-ratio:${md.w}/${md.h}"><img alt=""></div>`;
+  if (k === "fig") return `<img class="fig" data-lazy="${md.id}" data-t="${md.mime}" alt="">`;
+  if (k === "aud") return `<div class="aud" data-id="${md.id}" data-alt="${md.alt || ""}" data-mime="${md.mime}"><button class="pl" aria-label="Tocar">▶</button><div class="onda"></div><span class="tempo">${fmtDur(md.d)}</span></div>`;
+  if (k === "vid") return `<div class="ph vid" data-id="${md.id}" style="aspect-ratio:${md.w || 9}/${md.h || 16}">${md.p ? `<img data-lazy="${md.p}" data-t="image/jpeg" alt="">` : ""}<button class="play" aria-label="Assistir">▶</button><span class="tempo">${fmtDur(md.d)}</span></div>`;
+  if (k === "lig") {
+    if (md.video === undefined) return `<div class="lig">📞 Ligação</div>`;
+    const tipo = md.video ? "📹 Chamada de vídeo" : "📞 Chamada de voz";
+    return `<div class="lig">${tipo}${md.perdida ? " perdida" : (md.dur ? " · " + fmtDur(md.dur) : "")}</div>`;
+  }
+  if (k === "doc") return `<button class="doc" data-id="${md.id}" data-mime="${md.mime}" data-n="${esc(md.n)}">📄 <span>${esc(md.n)}</span></button>`;
+  return `<div class="falta">🚫 Esta mídia não estava mais no celular</div>`;
+}
+function rotuloDia(d) { const [y, m, dd] = d.split("-").map(Number); return `${dd} de ${MESES[m - 1]} de ${y}`; }
+
+async function abrirChat(i) {
+  const info = LISTA[i];
+  mostrar("chat");
+  $("#cNome").textContent = info.nome; $("#cInfo").textContent = "carregando…";
+  $("#msgs").innerHTML = ""; $("#cAv").removeAttribute("src");
+  try { CK = await info.k; CHAT = await json(info.id, CK); } catch (e) { $("#cInfo").textContent = "erro ao carregar, verifique a internet"; return; }
+  blobUrl(CHAT.avatar, "image/jpeg").then(u => { $("#cAv").src = u; }).catch(() => {});
+  blobUrl(CHAT.mini, "image/jpeg").then(u => document.documentElement.style.setProperty("--av", `url(${u})`)).catch(() => {});
+  const msgs = CHAT.msgs;
+  $("#cInfo").textContent = `${msgs.length.toLocaleString("pt-BR")} mensagens · ${dataCurta(msgs[0][0]).slice(3)} a ${dataCurta(msgs[msgs.length - 1][0]).slice(3)}`;
+  // chips
+  const cont = {}; msgs.forEach(m => { if (m[3]) cont[m[3].k] = (cont[m[3].k] || 0) + 1; });
+  $("#chips").innerHTML = TIPOS.filter(([k]) => k === "tudo" || cont[k]).map(([k, n]) => `<button data-f="${k}">${n}${k === "tudo" ? "" : " (" + cont[k] + ")"}</button>`).join("");
+  filtro = "tudo"; $("#q").value = "";
+  // mensagens agrupadas por dia
+  const partes = []; let dia = null, ant = null; const meses = [];
+  for (const m of msgs) {
+    const [dt, s, txt, md] = m; const d = dt.slice(0, 10);
+    if (d !== dia) {
+      if (dia) partes.push("</section>");
+      dia = d; ant = null;
+      const mes = d.slice(0, 7); if (meses[meses.length - 1] !== mes) meses.push(mes);
+      partes.push(`<section class="d" id="d${d}" data-mes="${mes}"><div class="dia"><span>${rotuloDia(d)}</span></div>`);
+    }
+    if (s === 2) { partes.push(`<div class="sis"><span>${fmtTexto(txt)}</span></div>`); ant = null; continue; }
+    const eu = s === 0, novo = ant !== s; ant = s;
+    const quem = novo ? `<div class="quem">${esc(eu ? CHAT.eu : CHAT.nome)}</div>` : "";
+    const av = eu ? "" : `<i class="av${novo ? "" : " cont"}"></i>`;
+    partes.push(`<div class="m${eu ? " eu" : ""}" data-k="${md ? md.k : "txt"}">${av}<div class="b">${quem}${md ? htmlMidia(md) : ""}${txt.trim() ? `<div>${fmtTexto(txt)}</div>` : ""}<div class="h">${dt.slice(11)}</div></div></div>`);
+  }
+  partes.push("</section>");
+  $("#msgs").innerHTML = partes.join("");
+  $("#mes").innerHTML = `<option value="">📅 Ir para…</option>` + meses.map(m => { const [y, mm] = m.split("-"); return `<option value="${m}">${MESES[+mm - 1]} de ${y}</option>`; }).join("");
+  marcarChips(); ligarLazy(); posFerr();
+  const fim = () => { const s = document.querySelectorAll("#msgs section"); s.length && s[s.length - 1].scrollIntoView({block: "end"}); };
+  requestAnimationFrame(fim); setTimeout(fim, 350);
+}
+function posFerr() { $("#ferr").style.top = $("#cTopo").offsetHeight + "px"; }
+window.addEventListener("resize", posFerr);
+
+function ligarLazy() {
+  if (io) io.disconnect();
+  io = new IntersectionObserver(ents => ents.forEach(en => {
+    if (!en.isIntersecting) return;
+    const el = en.target; io.unobserve(el);
+    const img = el.tagName === "IMG" ? el : el.querySelector("img");
+    blobUrl(el.dataset.lazy, el.dataset.t).then(u => img.src = u).catch(() => el.classList.add("carreg"));
+  }), {rootMargin: "800px 0px"});
+  document.querySelectorAll("#msgs [data-lazy]").forEach(el => io.observe(el));
+}
+
+// filtros e busca
+$("#chips").onclick = e => { const b = e.target.closest("button"); if (!b) return; filtro = b.dataset.f; marcarChips(); aplicar(); };
+function marcarChips() { document.querySelectorAll("#chips button").forEach(b => b.classList.toggle("on", b.dataset.f === filtro)); }
+$("#bBusca").onclick = () => { $("#buscaBox").classList.toggle("esc"); posFerr(); if (!$("#buscaBox").classList.contains("esc")) $("#q").focus(); };
+let tq; $("#q").oninput = () => { clearTimeout(tq); tq = setTimeout(aplicar, 300); };
+function aplicar() {
+  const q = normaliza($("#q").value);
+  document.body.classList.toggle("filtrando", filtro !== "tudo" || !!q);
+  let algum = false;
+  document.querySelectorAll("#msgs section").forEach(sec => {
+    let vis = false;
+    sec.querySelectorAll(".m,.sis").forEach(m => {
+      const okF = filtro === "tudo" || m.dataset.k === filtro;
+      const okQ = !q || normaliza(m.textContent).includes(q);
+      const ok = okF && okQ; m.classList.toggle("esc", !ok); if (ok) vis = true;
+    });
+    sec.classList.toggle("esc", !vis); if (vis) algum = true;
+  });
+  $("#vazio").classList.toggle("esc", algum);
+  if (filtro !== "tudo" || q) { const s = [...document.querySelectorAll("#msgs section:not(.esc)")]; s.length && s[s.length - 1].scrollIntoView({block: "end"}); }
+}
+$("#mes").onchange = e => {
+  const m = e.target.value; if (!m) return;
+  const sec = [...document.querySelectorAll("#msgs section:not(.esc)")].find(s => s.dataset.mes >= m);
+  if (sec) { sec.scrollIntoView({block: "start"}); window.scrollBy(0, -($("#cTopo").offsetHeight + $("#ferr").offsetHeight)); }
+  e.target.value = "";
+};
+
+// midias: toque
+const podeOpus = document.createElement("audio").canPlayType('audio/ogg; codecs="opus"') !== "";
+function pararMidias(exceto) { document.querySelectorAll("#msgs audio,#msgs video").forEach(m => { if (m !== exceto) m.pause(); }); }
+document.addEventListener("play", e => pararMidias(e.target), true);
+$("#msgs").addEventListener("click", async e => {
+  const t = e.target;
+  const ph = t.closest(".ph.img");
+  if (ph) { const img = ph.querySelector("img"); if (img.src) abrirLb(img.src); return; }
+  const aud = t.closest(".aud");
+  if (aud && t.closest(".pl")) {
+    const a = document.createElement("audio"); a.controls = true; a.preload = "auto";
+    try { a.load(); } catch (_) {}
+    const usarAlt = !podeOpus && aud.dataset.alt;
+    aud.querySelector(".pl").textContent = "…";
+    try {
+      const u = await blobUrl(usarAlt ? aud.dataset.alt : aud.dataset.id, usarAlt ? "audio/mp4" : aud.dataset.mime.split(";")[0]);
+      aud.innerHTML = ""; aud.appendChild(a); a.src = u; a.play().catch(() => {});
+    } catch (err) { aud.querySelector(".pl").textContent = "▶"; aviso("Não consegui carregar o áudio. Verifique a internet."); }
+    return;
+  }
+  const vid = t.closest(".ph.vid");
+  if (vid && !vid.querySelector("video")) {
+    const v = document.createElement("video"); v.controls = true; v.playsInline = true; v.setAttribute("playsinline", "");
+    const poster = vid.querySelector("img"); if (poster && poster.src) v.poster = poster.src;
+    vid.querySelector(".play").textContent = "…";
+    try { const u = await blobUrl(vid.dataset.id, "video/mp4"); vid.innerHTML = ""; vid.style.aspectRatio = ""; vid.appendChild(v); v.src = u; v.play().catch(() => {}); }
+    catch (err) { vid.querySelector(".play").textContent = "▶"; aviso("Não consegui carregar o vídeo. Verifique a internet."); }
+    return;
+  }
+  const doc = t.closest(".doc");
+  if (doc) {
+    doc.classList.add("carreg");
+    try {
+      const u = await blobUrl(doc.dataset.id, doc.dataset.mime);
+      const a = document.createElement("a"); a.href = u; a.download = doc.dataset.n; a.target = "_blank"; document.body.appendChild(a); a.click(); a.remove();
+    } catch (err) { aviso("Não consegui abrir o documento."); }
+    doc.classList.remove("carreg");
+  }
+});
+// foto de perfil e lightbox
+$("#cFoto").onclick = () => { if ($("#cAv").src) abrirLb($("#cAv").src); };
+function abrirLb(src) { $("#lb img").src = src; $("#lb").classList.add("on"); history.pushState({lb: 1, c: history.state && history.state.c}, ""); }
+$("#lb").onclick = () => history.back();
+
+inicio();
+</script>
+</body>
+</html>
